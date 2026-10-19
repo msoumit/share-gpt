@@ -63,7 +63,7 @@ def upload_chunks_in_batches(chunks: List[Dict[str, Any]]):
         if failed:
             raise RuntimeError(f"Upload failed for {len(failed)} chunks. First error: {failed[0].error_message}")
 
-        return f"Uploaded {len(batch)} chunks (total {min(i+int(SEARCH_BATCH_SIZE), len(chunks))}/{len(chunks)})"
+    return f"Uploaded {len(batch)} chunks (total {min(i+int(SEARCH_BATCH_SIZE), len(chunks))}/{len(chunks)})"
     
 def delete_all_chunks_from_index(page_size: int = 1000):
     results = search_client.search(
